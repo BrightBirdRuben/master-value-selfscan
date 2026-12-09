@@ -1,5 +1,7 @@
 "use client";
 
+import { codeer } from "../src/lib/codering";
+
 const CTA_URL = process.env.NEXT_PUBLIC_CTA_URL || "https://masterma.be";
 
 const KOPERTYPE = {
@@ -171,6 +173,16 @@ export default function Rapport({ r, antwoorden, naam }) {
         </div>
       </section>
 
+      <div className="kaart download geen-print">
+        <div className="label">Uitgebreid rapport</div>
+        <h2>Lees waarom, en wat u eraan kunt doen</h2>
+        <p>
+          Het uitgebreide rapport werkt elk domein uit op basis van <i>The Sellable Company</i>: waarom een koper en een bank naar dit punt
+          kijken, wat u concreet kunt doen, welk bewijs ze willen zien, en wat een volledige scan nog onderzoekt.
+        </p>
+        <a className="knop goud" href={`/rapport#${codeer(antwoorden)}`} target="_blank" rel="noopener">Download het uitgebreide rapport</a>
+      </div>
+
       <div className="cta">
         <h2>Van zelfscan naar zekerheid</h2>
         <p>
@@ -181,7 +193,7 @@ export default function Rapport({ r, antwoorden, naam }) {
       </div>
 
       <div className="knoppen geen-print" style={{ justifyContent: "flex-start" }}>
-        <button className="knop licht" onClick={() => window.print()}>Bewaar als PDF</button>
+        <button className="knop licht" onClick={() => window.print()}>Bewaar deze samenvatting als PDF</button>
       </div>
 
       <p className="voet">

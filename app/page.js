@@ -3,6 +3,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { domeinen, profielVragen, eigenaarVragen } from "../src/data/vragen";
 import { bereken, zichtbareKnockOuts } from "../src/lib/scoring";
+import { codeer } from "../src/lib/codering";
 import Rapport from "./Rapport";
 
 // Stappen: intro, profiel, 12 domeinen, knock-outs, eigenaar, contact, rapport
@@ -58,12 +59,16 @@ export default function Selfscan() {
     setVerzenden(true);
     const r = resultaat;
     try {
+      localStorage.setItem("selfscan-naam", contact.naam.trim());
+    } catch {}
+    try {
       await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contact,
           antwoorden,
+          rapportCode: codeer(antwoorden),
           samenvatting: {
             totaal: r.totaal,
             niveau: r.totaalNiveau.naam,
@@ -258,8 +263,8 @@ function Intro({ onStart }) {
       <div className="label">Gratis Self Value Scan</div>
       <h1>Is uw bedrijf verkoopbaar zonder u?</h1>
       <p className="lead">
-        Een koper bekijkt uw bedrijf door vier vragen: is het aantrekkelijk, overdraagbaar, voorspelbaar en controleerbaar?
-        In ongeveer twaalf minuten ziet u hoe uw bedrijf scoort op de twaalf domeinen die een koper onderzoekt.
+        Een koper en een bank bekijken uw bedrijf met dezelfde vier vragen: is het aantrekkelijk, overdraagbaar, voorspelbaar en controleerbaar?
+        In ongeveer twaalf minuten ziet u hoe verkoopbaar en financierbaar uw bedrijf is, op de twaalf domeinen die zij onderzoeken.
       </p>
       <div className="kaart" style={{ marginTop: 28 }}>
         <h3>Wat u krijgt</h3>
