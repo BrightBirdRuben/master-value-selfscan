@@ -3,7 +3,7 @@ import "./globals.css";
 export const metadata = {
   title: "Self Value Scan · Master Value",
   description:
-    "Hoe verkoopbaar is uw bedrijf zonder u? Doe de gratis Self Value Scan in twaalf minuten en ontvang een adviesrapport per domein.",
+    "Hoe verkoopbaar en financierbaar is uw bedrijf zonder u? Doe de gratis Self Value Scan in twaalf minuten en ontvang een adviesrapport per domein.",
 };
 
 export default function RootLayout({ children }) {

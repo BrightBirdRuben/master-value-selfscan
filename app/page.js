@@ -261,18 +261,20 @@ function Intro({ onStart }) {
   return (
     <>
       <div className="label">Gratis Self Value Scan</div>
-      <h1>Is uw bedrijf verkoopbaar zonder u?</h1>
+      <h1>Is uw bedrijf verkoopbaar en financierbaar zonder u?</h1>
       <p className="lead">
-        Een koper en een bank bekijken uw bedrijf met dezelfde vier vragen: is het aantrekkelijk, overdraagbaar, voorspelbaar en controleerbaar?
-        In ongeveer twaalf minuten ziet u hoe verkoopbaar en financierbaar uw bedrijf is, op de twaalf domeinen die zij onderzoeken.
+        De waarde van uw bedrijf telt niet alleen bij een verkoop. Ook wanneer u wilt investeren, uitbreiden of een moeilijk jaar overbruggen,
+        kijkt uw bank met dezelfde ogen als een koper: is het bedrijf aantrekkelijk, overdraagbaar, voorspelbaar en controleerbaar? In ongeveer
+        twaalf minuten ziet u hoe verkoopbaar en financierbaar uw bedrijf is, op de twaalf domeinen die zij onderzoeken.
       </p>
       <div className="kaart" style={{ marginTop: 28 }}>
         <h3>Wat u krijgt</h3>
         <ul className="punten">
           <li>Een score per pijler en per domein, op basis van de methode van <i>The Sellable Company</i>.</li>
-          <li>De vloer: het zwakste domein, dat voor een koper zwaarder weegt dan het gemiddelde.</li>
-          <li>De knock-outs die een verkoop kunnen tegenhouden.</li>
+          <li>De vloer: het zwakste domein, dat voor een koper en een bank zwaarder weegt dan het gemiddelde.</li>
+          <li>De knock-outs die een verkoop of een financiering kunnen tegenhouden.</li>
           <li>Drie prioriteiten en per domein de werkpunten die u kunt aanpakken.</li>
+          <li>Een uitgebreid rapport om te downloaden, met per domein waarom het telt en wat u eraan kunt doen.</li>
         </ul>
       </div>
       <p className="klein">

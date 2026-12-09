@@ -18,6 +18,15 @@ export default function RapportPagina() {
     document.title = "Uitgebreid rapport · Self Value Scan · Master Value";
   }, []);
 
+  // Met ?pdf=1 opent meteen het venster om de PDF te bewaren.
+  useEffect(() => {
+    if (!staat.klaar || !staat.antwoorden) return;
+    if (new URLSearchParams(window.location.search).get("pdf") === "1") {
+      const t = setTimeout(() => window.print(), 900);
+      return () => clearTimeout(t);
+    }
+  }, [staat]);
+
   if (!staat.klaar) return null;
 
   if (!staat.antwoorden) {

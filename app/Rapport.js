@@ -33,19 +33,28 @@ export default function Rapport({ r, antwoorden, naam }) {
   const vloerNrs = new Set(r.vloer.map((d) => d.nr));
   const voornaam = (naam || "").trim().split(" ")[0];
   const kortTermijn = antwoorden["E.1"] === "Binnen 2 jaar";
+  const pdfLink = `/rapport?pdf=1#${codeer(antwoorden)}`;
 
   return (
     <div>
       <div className="label">Uw adviesrapport</div>
-      <h1>{voornaam ? `${voornaam}, zo ziet een koper uw bedrijf` : "Zo ziet een koper uw bedrijf"}</h1>
+      <h1>{voornaam ? `${voornaam}, zo zien een koper en een bank uw bedrijf` : "Zo zien een koper en een bank uw bedrijf"}</h1>
       <p className="klein">Volgens uw eigen inschatting · {new Date().toLocaleDateString("nl-BE")}</p>
+
+      <a className="verwijzing geen-print" href="#uitgebreid">
+        <span>
+          <b>Uw volledige, uitgebreide rapport staat onderaan.</b> Een PDF van ruim 30 pagina's met per domein waarom het telt, wat u eraan
+          kunt doen en wat een koper en een bank willen zien.
+        </span>
+        <span className="pijl" aria-hidden="true">↓</span>
+      </a>
 
       <div className="kaart score-kop" style={{ marginTop: 20 }}>
         <Ring pct={r.totaal} />
         <div>
           <span className={`niveau-tag n${niveauIndex(r.totaalNiveau.naam)}`}>{r.totaalNiveau.naam}</span>
           <h2 style={{ marginTop: 10 }}>
-            {r.verkoopklaar ? "Op basis van uw antwoorden is er geen dealbreaker zichtbaar" : "Er zijn punten die een koper vandaag afschrikken"}
+            {r.verkoopklaar ? "Op basis van uw antwoorden is er geen dealbreaker zichtbaar" : "Er zijn punten die een koper of een bank vandaag afschrikken"}
           </h2>
           <p style={{ margin: 0 }}>
             {r.verkoopklaar
@@ -173,14 +182,14 @@ export default function Rapport({ r, antwoorden, naam }) {
         </div>
       </section>
 
-      <div className="kaart download geen-print">
+      <div className="kaart download geen-print" id="uitgebreid">
         <div className="label">Uitgebreid rapport</div>
         <h2>Lees waarom, en wat u eraan kunt doen</h2>
         <p>
           Het uitgebreide rapport werkt elk domein uit op basis van <i>The Sellable Company</i>: waarom een koper en een bank naar dit punt
           kijken, wat u concreet kunt doen, welk bewijs ze willen zien, en wat een volledige scan nog onderzoekt.
         </p>
-        <a className="knop goud" href={`/rapport#${codeer(antwoorden)}`} target="_blank" rel="noopener">Download het uitgebreide rapport</a>
+        <a className="knop goud" href={pdfLink} target="_blank" rel="noopener">Download het uitgebreide rapport (PDF)</a>
       </div>
 
       <div className="cta">
@@ -193,7 +202,7 @@ export default function Rapport({ r, antwoorden, naam }) {
       </div>
 
       <div className="knoppen geen-print" style={{ justifyContent: "flex-start" }}>
-        <button className="knop licht" onClick={() => window.print()}>Bewaar deze samenvatting als PDF</button>
+        <a className="knop licht" href={pdfLink} target="_blank" rel="noopener">Download het uitgebreide rapport (PDF)</a>
       </div>
 
       <p className="voet">
